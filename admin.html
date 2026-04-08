@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - سيف ستور</title>
+    <style>
+        body { background: #f0f2f5; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; text-align: right; }
+        .admin-container { max-width: 900px; margin: auto; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        section { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; color: #2c3e50; font-size: 1.2rem; margin-top: 0; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 14px; }
+        .submit-btn { background: #2c3e50; color: white; padding: 15px; width: 100%; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 16px; }
+        .submit-btn:hover { background: #34495e; }
+        .item-list { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid #eee; background: #fafafa; margin-bottom: 5px; border-radius: 8px; }
+        .del-btn { background: #ff7675; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h1>🛠 لوحة تحكم سيف ستور (Saif Store)</h1>
+
+        <section>
+            <h2>🖼️ إدارة صور الإعلانات (Slider)</h2>
+            <form id="slider-form">
+                <input type="file" id="slide-file" accept="image/*" required>
+                <input type="text" id="slide-text" placeholder="النص اللي يظهر فوق الصورة (مثلاً: عرض خاص على آيفون)" required>
+                <button type="submit" class="submit-btn" style="background: #3498db;">إضافة للإعلانات</button>
+            </form>
+            <div id="admin-slider-list" style="margin-top: 20px;"></div>
+        </section>
+
+        <section>
+            <h2>📦 إضافة منتج أو خدمة جديدة</h2>
+            <form id="property-form">
+                <input type="text" id="name" placeholder="اسم المنتج (مثلاً: iPhone 15, تصليح شاشة...)" required>
+                
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <select id="category" required>
+                        <option value="" disabled selected>اختار القسم</option>
+                        <optgroup label="📱 هواتف">
+                            <option value="Smartphone">بيع هواتف</option>
+                            <option value="Accessoire Telephone">إكسسوارات هواتف</option>
+                            <option value="Reparation Telephone">تصليح هواتف 🔧</option>
+                        </optgroup>
+                        <optgroup label="💻 حواسيب">
+                            <option value="Ordinateur">بيع حواسيب</option>
+                            <option value="Accessoire Ordinateur">إكسسوارات حواسيب</option>
+                            <option value="Reparation Ordinateur">تصليح حواسيب 🔧</option>
+                        </optgroup>
+                    </select>
+                    <input type="number" id="price" placeholder="الثمن (دينار)" required>
+                </div>
+
+                <label style="font-size: 12px; color: #666; margin-bottom: 5px; display: block;">صور المنتج:</label>
+                <input type="file" id="prop-files" accept="image/*" multiple required>
+                
+                <textarea id="desc" placeholder="تفاصيل إضافية (الضمان، الرام، سعة التخزين، نوع العطب...)"></textarea>
+                
+                <button type="submit" class="submit-btn" id="submit-btn">نشر في الموقع</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>📋 المنتجات والخدمات الحالية</h2>
+            <div id="admin-property-list">
+                <p style="text-align: center; color: #999;">جاري تحميل البيانات...</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-setup.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
